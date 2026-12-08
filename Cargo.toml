@@ -1,0 +1,19 @@
+[package]
+name = "SigmaOS-awk"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END"
+
+[lib]
+name = "sigmaos_awk"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-awk"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+
+[workspace]

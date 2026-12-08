@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-awk"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END"
+upstream = []
+
+[contract]
+provides = ["sigmaos-awk"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "runtime integration"
