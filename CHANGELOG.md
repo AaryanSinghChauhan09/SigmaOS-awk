@@ -10,3 +10,8 @@ Semantic Versioning for its component contract.
 ### Added
 
 - Initial SigmaOS component implementation: AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END.
+- Component Wiki staging guide and repo-scoped maintenance skill.
+
+### Changed
+
+- Expanded CLI usage and reconciled status, connections, and development rules with current component metadata.

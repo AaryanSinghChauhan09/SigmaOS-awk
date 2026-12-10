@@ -1,6 +1,8 @@
 # AGENTS — SigmaOS component
 
 SigmaOS component. Automated agents must:
+- Read `.agents/skills/sigmaos-awk-maintenance/SKILL.md` before changing the
+  interpreter, CLI, tests, or language documentation.
 - Maintain `#![forbid(unsafe_code)]`.
 - Keep code/docs SigmaOS-native.
 - Run `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt` before committing.
