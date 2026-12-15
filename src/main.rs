@@ -9,16 +9,21 @@ use std::process::ExitCode;
 
 use sigmaos_awk::{run_program, AwkError};
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-awk [options] 'program' [file...]\n\
+const USAGE: &str = "usage: sigmaos-awk [options] 'program' [file...]\n\
          \x20 options:\n\
          \x20  -F SEP    input field separator (default: whitespace)\n\
          \x20  -v K=V    assign variable before BEGIN\n\
          \x20  -f FILE   read program from FILE\n\
-         \x20  (no files: read stdin)"
-    );
+         \x20  (no files: read stdin)";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() -> ExitCode {
@@ -55,7 +60,7 @@ fn main() -> ExitCode {
                     None => usage(),
                 }
             }
-            "-h" | "--help" => usage(),
+            "-h" | "--help" => help(),
             a if a.starts_with("-F") && a.len() > 2 => fs_sep = Some(a[2..].to_string()),
             a if prog_src.is_none() && !a.starts_with('-') => prog_src = Some(a.to_string()),
             a if !a.starts_with('-') => files.push(a.to_string()),
