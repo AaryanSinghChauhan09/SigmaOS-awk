@@ -1,42 +1,54 @@
 ---
 name: sigmaos-awk-maintenance
-description: Maintain SigmaOS-awk's Rust interpreter, command line interface, tests, and language documentation.
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-awk.
 ---
 
-# SigmaOS-awk Maintenance
+# SigmaOS-awk — Component Maintenance Skill
 
-Use this skill when changing the interpreter, CLI, language behavior, tests,
-or component documentation.
+Use this skill whenever modifying `SigmaOS-awk` code, tests, manifests, or documentation.
 
-## Source of truth
+## 1. Component Identity
 
-- Read `COMPONENT.toml`, `README.md`, and `STATUS.md` for the declared
-  contract, maturity, usage, and next milestone.
-- `src/lib.rs` contains the lexer, parser, syntax tree, virtual machine,
-  built-ins, and `run_program` library entry point.
-- `src/main.rs` owns option parsing, program/file input, standard input, and
-  process exit behavior.
-- The implementation is a documented language subset. Update docs only for
-  behavior visible in code and covered by tests; do not claim complete
-  compatibility with an unspecified language standard.
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-awk` |
+| **Kebab** | `awk` |
+| **Description** | AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END |
+| **Version** | 0.1.0 |
+| **Kind** | component |
+| **Category** | Utilities |
+| **Language** | rust |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "sigmaos-awk" |
+| **Depends on** | None declared |
 
-## Change guidance
+## 2. Current Status
 
-- Keep parsing, evaluation, and CLI concerns separate. Prefer typed
-  `AwkError::Parse` and `AwkError::Runtime` failures over panics or silent
-  fallbacks.
-- Preserve `#![forbid(unsafe_code)]` and keep global mutable state out of the
-  interpreter.
-- Add tests in Arrange-Act-Assert form. Cover successful behavior and the
-  corresponding invalid-input or runtime-failure path.
-- The current CLI reads all input into memory. Do not describe it as
-  streaming; design and measure a streaming API as a distinct change.
-- Keep docs SigmaOS-branded and avoid external product names. Record the
-  component's own interfaces, limitations, and integration points.
-- When changing `provides` or `depends_on`, update the manifest and central
-  registry, then run the central registry verification.
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## Required checks for code changes
+## 3. Rules & Guidelines
+
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
+
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
+
+### 3.2 Component-Specific Rules
+
+### Component-Specific Rules
+<Add domain-specific rules for this component's area of operation.>
+
+
+### 3.3 Build & Test Commands
 
 ```sh
 cargo fmt --all -- --check
@@ -45,4 +57,46 @@ cargo build
 cargo test
 ```
 
-Do not report checks as passing unless they were run on the resulting tree.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-awk`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-awk-maintenance/SKILL.md
+Load: skills/sigmaos-awk-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
