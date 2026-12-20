@@ -1,4 +1,4 @@
-# AGENTS — SigmaOS component
+# AGENTS.md — SigmaOS-awk
 
 SigmaOS component. Automated agents must:
 - Read `.agents/skills/sigmaos-awk-maintenance/SKILL.md` before changing the
