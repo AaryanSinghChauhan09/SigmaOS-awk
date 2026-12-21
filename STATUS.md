@@ -59,3 +59,16 @@
 - 2026-12-10: Reconciled status and usage documentation with the current
   component manifest and implementation surface. No code or test result was
   changed by this documentation update.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** runtime integration
+- **Test evidence:** cargo test
+- Declared next milestone: runtime integration
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
