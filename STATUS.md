@@ -21,7 +21,7 @@
 
 ## Connections
 
-- **Provides:** `sigmaos-awk`
+- **Provides:** sigmaos-awk
 - **Dependencies:** None declared.
 - **Reverse dependents:** None declare this component in the current registry.
 - **Interconnect helper:** `tools-sigmaos.sh` is present.
