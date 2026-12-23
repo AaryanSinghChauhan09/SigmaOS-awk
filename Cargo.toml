@@ -3,6 +3,7 @@ name = "SigmaOS-awk"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-awk"
 description = "AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END"
 
 [lib]
