@@ -4,6 +4,7 @@ tier = 3
 stability = "beta"
 language = "rust"
 description = "AWK pattern-action language: records, fields, patterns, actions, arithmetic, regex matching, BEGIN/END"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
